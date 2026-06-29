@@ -1,0 +1,52 @@
+/*
+ * Resource script for the companion shim DLL.
+ *
+ * Two purposes:
+ *  - Give the DLL a populated VERSIONINFO block so tools like
+ *    sigcheck / explorer property pages have something to display.
+ *  - Populate the PE Resource Table data directory entry. The
+ *    kernel-side companion-process check on the Wow64 path reads
+ *    OptionalHeader.DataDirectory[2].Size (Resource Table) of each
+ *    matched loader-list module and only accepts non-zero values.
+ *    A populated VERSIONINFO is the smallest natural way to keep
+ *    that entry non-zero across rebuilds.
+ *
+ * The strings are deliberately neutral - this is a research harness
+ * companion, not vendor-branded software.
+ */
+
+#include <winver.h>
+
+#define SHIM_VER_MAJOR 1
+#define SHIM_VER_MINOR 0
+#define SHIM_VER_PATCH 0
+#define SHIM_VER_BUILD 0
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION    SHIM_VER_MAJOR,SHIM_VER_MINOR,SHIM_VER_PATCH,SHIM_VER_BUILD
+ PRODUCTVERSION SHIM_VER_MAJOR,SHIM_VER_MINOR,SHIM_VER_PATCH,SHIM_VER_BUILD
+ FILEFLAGSMASK  VS_FFI_FILEFLAGSMASK
+ FILEFLAGS      0x0L
+ FILEOS         VOS_NT_WINDOWS32
+ FILETYPE       VFT_DLL
+ FILESUBTYPE    VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName",      "Research Harness"
+            VALUE "FileDescription",  "Companion shim for device_session host"
+            VALUE "FileVersion",      "1.0.0.0"
+            VALUE "InternalName",     "CKApp"
+            VALUE "OriginalFilename", "CKApp.dll"
+            VALUE "ProductName",      "JRSKD24/JRSUKD25 research harness"
+            VALUE "ProductVersion",   "1.0.0.0"
+            VALUE "Comments",         "Neutral mechanism documentation - no vendor branding"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 0x04B0
+    END
+END

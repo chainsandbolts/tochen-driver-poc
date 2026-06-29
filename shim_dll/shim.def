@@ -1,0 +1,5 @@
+; Export list for the companion shim DLL. Only one entry point for
+; now -- the version probe the host calls (optionally) after load.
+LIBRARY
+EXPORTS
+    ShimGetInterfaceRevision @1

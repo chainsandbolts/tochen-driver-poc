@@ -1,0 +1,10 @@
+cl.exe not on PATH - sourcing vcvars64 ...
+using "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
+'vswhere.exe' is not recognized as an internal or external command,
+operable program or batch file.
+[1/1] building kernel_module_inspect.exe ...
+kernel_module_inspect.c
+ofb_decrypt.c
+Generating Code...
+
+OK - out\kernel_module_inspect.exe
